@@ -1,6 +1,10 @@
 # UCHBot
 
-Bots that play **Ultimate Chicken Horse** with you in local Party mode: they join the lobby, pick a piece from the party box, place it, and run the level. Made so that people who have nobody to play with can still play.
+Bots that play **Ultimate Chicken Horse** with you in local Party mode: they join the lobby, pick a piece from the party box, place it, and run the level.
+
+## Why
+
+Ultimate Chicken Horse is a party game, and it is at its best with a full lobby. This mod exists for people who have no friends to play it with, or only a few: so that they can still fill the lobby and enjoy the game more.
 
 *Türkçe özet aşağıda.*
 
@@ -20,7 +24,7 @@ They are not perfect. In bot-only test matches about half of the runs reach the 
 ## Install
 
 1. Install [BepInEx 5 (x64)](https://github.com/BepInEx/BepInEx/releases) into the game folder and start the game once.
-2. Build the plugin (below) and copy `UCHBot.dll` into `<game folder>\BepInEx\plugins\`.
+2. Download `UCHBot.dll` from the [latest release](https://github.com/Halil-Ekici/UCHBot/releases/latest) (or build it yourself, see below) and copy it into `<game folder>\BepInEx\plugins\`.
 3. Start a **local** game and go to the treehouse lobby.
 
 Keys: **F6** add a bot (max 3), **F7** toggle lobby wandering (off: bots follow you), **F8** toggle the planner.
@@ -67,9 +71,11 @@ Code comments and log messages are in Turkish.
 
 ## Türkçe
 
-Ultimate Chicken Horse'ta yerel Parti modunda seninle oynayan botlar. Oynayacak kimsesi olmayanlar da oynayabilsin diye yapıldı.
+Ultimate Chicken Horse'ta yerel Parti modunda seninle oynayan botlar.
 
-Kurulum: oyuna BepInEx 5 (x64) kur, eklentiyi derle, `UCHBot.dll` dosyasını `BepInEx\plugins` klasörüne koy. Yerel oyunda ağaç ev lobisinde **F6** bot ekler (en çok 3), **F7** lobide gezinmeyi açıp kapatır.
+**Amaç:** oyun arkadaşı olmayan ya da az olan insanların bu oyundan daha çok keyif alması.
+
+Kurulum: oyuna BepInEx 5 (x64) kur, [son sürümden](https://github.com/Halil-Ekici/UCHBot/releases/latest) `UCHBot.dll` dosyasını indir ve `BepInEx\plugins` klasörüne koy. Yerel oyunda ağaç ev lobisinde **F6** bot ekler (en çok 3), **F7** lobide gezinmeyi açıp kapatır.
 
 Resmî bir ürün değildir; Clever Endeavour Games ile bağlantısı yoktur. Oyunun kendi dosyaları bu depoda yoktur.
 
