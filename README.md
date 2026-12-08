@@ -29,7 +29,16 @@ They are not perfect. In bot-only test matches about half of the runs reach the 
 
 Keys: **F6** add a bot (max 3), **F7** toggle lobby wandering (off: bots follow you), **F8** toggle the planner.
 
-Local play only. The plugin refuses online lobbies.
+Local play is the tested way to use it. Online lobbies with friends are experimental, see below.
+
+## Online with friends (experimental)
+
+From 0.29 the lobby host can also add bots in an **online** lobby, so a small group of friends can fill the remaining seats. Rules:
+
+- Only the **host** can add bots (F6), and only the host needs the plugin.
+- The lobby must be **Friends only** or **Invite only**. In a **public** lobby the plugin refuses to add bots: strangers who join a public lobby have not agreed to play with bots.
+
+**This has not been tested.** It was written by reading the game's code; nobody has played an online match with it yet. Bots may not show up correctly for the other players, or picking and placing may fail over the network. If you try it, please open an issue and say what happened. For a version that is tested (local play only), use 0.28.
 
 ## Build
 
@@ -76,6 +85,8 @@ Ultimate Chicken Horse'ta yerel Parti modunda seninle oynayan botlar.
 **Amaç:** oyun arkadaşı olmayan ya da az olan insanların bu oyundan daha çok keyif alması.
 
 Kurulum: oyuna BepInEx 5 (x64) kur, [son sürümden](https://github.com/Halil-Ekici/UCHBot/releases/latest) `UCHBot.dll` dosyasını indir ve `BepInEx\plugins` klasörüne koy. Yerel oyunda ağaç ev lobisinde **F6** bot ekler (en çok 3), **F7** lobide gezinmeyi açıp kapatır.
+
+**Çevrim içi (deneysel, denenmedi):** 0.29'dan itibaren oda sahibi, *Arkadaşlar* ya da *Davetle* odasında da F6 ile bot ekleyebilir; herkese açık odada eklenmez. Bu kısım henüz hiç denenmedi; denersen sonucu bir issue ile yazarsan sevinirim.
 
 Resmî bir ürün değildir; Clever Endeavour Games ile bağlantısı yoktur. Oyunun kendi dosyaları bu depoda yoktur.
 

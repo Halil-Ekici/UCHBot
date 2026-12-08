@@ -11,7 +11,7 @@ namespace UCHBot
     // F6: agac ev lobisinde bir bot ekler (en cok 3). F7: botlarin rastgele gezinmesini ac/kapat.
     // Kendi kendini deneme: BepInEx\config\UCHBot.autotest dosyasi varsa eklenti menuden yerel oyuna
     // kendisi girer (insan yerine bir "surucu" kumanda), bot ekler, durumu gunluge ve ekran goruntusune yazar.
-    [BepInPlugin("pusula.uchbot", "UCHBot", "0.28.0")]
+    [BepInPlugin("pusula.uchbot", "UCHBot", "0.29.0")]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -324,8 +324,20 @@ namespace UCHBot
             }
             if (LobbyManager.instance != null && LobbyManager.instance.IsInOnlineGame)
             {
-                Log.LogWarning("Cevrim ici lobide bot eklenmez.");
-                return;
+                // Cevrim ici: yalniz oda sahibi, yalniz arkadas ya da davet odasinda. Herkese acik odada
+                // (tanimadiklari kisilerin girdigi) bot eklenmez.
+                if (!LobbyManager.instance.IsHost)
+                {
+                    Log.LogWarning("Cevrim ici odada botu yalniz oda sahibi ekler.");
+                    return;
+                }
+                GameSettings gs = GameSettings.GetInstance();
+                if (gs == null || gs.lobbyPrivacy == MatchmakingLobby.Visibility.PUBLIC)
+                {
+                    Log.LogWarning("Herkese acik odada bot eklenmez. Odayi 'Arkadaslar' ya da 'Davetle' yapin.");
+                    return;
+                }
+                Log.LogInfo("Cevrim ici oda (" + gs.lobbyPrivacy + "): bot ekleniyor.");
             }
             if (bots.Count >= 3)
             {
