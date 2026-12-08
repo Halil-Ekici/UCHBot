@@ -1,0 +1,78 @@
+# UCHBot
+
+Bots that play **Ultimate Chicken Horse** with you in local Party mode: they join the lobby, pick a piece from the party box, place it, and run the level. Made so that people who have nobody to play with can still play.
+
+*Türkçe özet aşağıda.*
+
+> Unofficial fan mod. Not affiliated with or endorsed by Clever Endeavour Games. You need to own the game. This repository contains no game files.
+
+## What the bots do
+
+- Join the treehouse lobby as extra local players (up to 3 bots), pick a character and follow you to a level.
+- Pick an item depending on the situation (platform if nobody could finish, trap if the level is too easy, coin when behind).
+- Place it using a path planner: "can a character still reach the flag with this piece here?"
+- Run the level with a search over a simulation of the character's movement, replanning as things move.
+- Use teleporters and jetpacks, aim bombs at the piece that blocks the way.
+- Behave a bit like people: reaction delay, short pauses, different routes per bot.
+
+They are not perfect. In bot-only test matches about half of the runs reach the flag, depending heavily on which traps are on the level.
+
+## Install
+
+1. Install [BepInEx 5 (x64)](https://github.com/BepInEx/BepInEx/releases) into the game folder and start the game once.
+2. Build the plugin (below) and copy `UCHBot.dll` into `<game folder>\BepInEx\plugins\`.
+3. Start a **local** game and go to the treehouse lobby.
+
+Keys: **F6** add a bot (max 3), **F7** toggle lobby wandering (off: bots follow you), **F8** toggle the planner.
+
+Local play only. The plugin refuses online lobbies.
+
+## Build
+
+Requires the .NET SDK. The project references the game's own assemblies from your installation.
+
+```
+dotnet build src\UCHBot.csproj -c Release
+```
+
+If the game is not in the default Steam folder, create `src\Local.props`:
+
+```xml
+<Project>
+  <PropertyGroup>
+    <GameDir>D:\Path\To\Ultimate Chicken Horse</GameDir>
+  </PropertyGroup>
+</Project>
+```
+
+The build copies the DLL into `BepInEx\plugins` (add `-p:NoDeploy=true` to skip that).
+
+## Source layout
+
+| File | What it is |
+|---|---|
+| `src/Plugin.cs` | BepInEx entry point, hotkeys, self-test mode |
+| `src/BotController.cs` | Fake controller per bot: lobby, item choice, placement, running |
+| `src/CharSim.cs` | Stand-alone simulation of the character's movement |
+| `src/Planner.cs` | A* search over input sequences on top of the simulation |
+| `src/World.cs` | Level geometry as boxes: solids, hazards, movers, teleporters, jetpacks; feature switches (`Feat`) |
+| `src/SimBridge.cs` | Reads the live character state into the simulation |
+| `run-test.ps1`, `selfplay.ps1`, `tur-ozet.ps1`, `stats.ps1` | Windowless bot-vs-bot test matches and log summaries |
+
+Code comments and log messages are in Turkish.
+
+## Testing
+
+`selfplay.ps1` starts the game windowless (`-batchmode`), lets a driver and three bots play one match per level and summarises the log. A flag file `BepInEx\config\UCHBot.autotest` switches the plugin into self-test mode; the scripts delete it afterwards. If the game is elsewhere, put `$g = '<game folder>'` into `local.ps1`.
+
+## Türkçe
+
+Ultimate Chicken Horse'ta yerel Parti modunda seninle oynayan botlar. Oynayacak kimsesi olmayanlar da oynayabilsin diye yapıldı.
+
+Kurulum: oyuna BepInEx 5 (x64) kur, eklentiyi derle, `UCHBot.dll` dosyasını `BepInEx\plugins` klasörüne koy. Yerel oyunda ağaç ev lobisinde **F6** bot ekler (en çok 3), **F7** lobide gezinmeyi açıp kapatır.
+
+Resmî bir ürün değildir; Clever Endeavour Games ile bağlantısı yoktur. Oyunun kendi dosyaları bu depoda yoktur.
+
+## License
+
+MIT, see `LICENSE`. This covers the code in this repository only; Ultimate Chicken Horse and its assets belong to Clever Endeavour Games.

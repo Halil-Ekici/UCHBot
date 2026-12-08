@@ -1,0 +1,17 @@
+# Oyunun kendi dosyalari ve ondan uretilenler: depoya girmez
+decompiled/
+dl/
+# Yerel olcum verisi, gunlukler, derlenmis surumler, video, ekran goruntuleri
+data/
+video/
+shots/
+consult/
+# Derleme ciktilari
+bin/
+obj/
+# Yerel ayar (oyun klasoru) ve yedekler
+local.ps1
+src/Local.props
+*.bak*
+# Eski, guncel CharSim ile derlenmeyen deneme
+simtest/
